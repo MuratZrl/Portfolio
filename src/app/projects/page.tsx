@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "Projects",
     description:
-      "Small business demo sites, private client builds and personal projects. What each one does and what it runs on.",
+      "Client work and personal projects. What each one does and what it runs on.",
   },
 };
 

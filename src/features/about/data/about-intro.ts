@@ -5,6 +5,18 @@ import {
 
 import { Github, Linkedin } from "lucide-react";
 
+import { numberWord } from "@/lib/number-words";
+import { getProjectStats } from "@/constants/projects";
+
+/**
+ * The bio's count comes from the same helper as the page's meta description,
+ * so the two cannot disagree again. The hand-typed "two live applications"
+ * counted only the client builds with a public URL while the meta counted
+ * every client build. AboutIntro renders on the server, so this import does
+ * not put PROJECTS in a client bundle.
+ */
+const clientCount = numberWord(getProjectStats().client);
+
 export const ABOUT_DEFAULTS: AboutIntroDefaults = {
   name: "Murat Zorlu",
   role: "Fullstack Web Developer",
@@ -12,7 +24,7 @@ export const ABOUT_DEFAULTS: AboutIntroDefaults = {
   availability: "available",
   bio: [
     "Fullstack developer with production experience in Next.js, NestJS, Go and PostgreSQL.",
-    "Delivered two live applications serving real businesses in Turkey.",
+    `Delivered ${clientCount} client systems that run in production for businesses in Turkey.`,
   ],
   highlights: [
     "Fullstack apps with Next.js, NestJS & PostgreSQL",

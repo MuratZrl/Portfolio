@@ -39,7 +39,7 @@ export default function FinalCta({
           <div className="mx-auto max-w-2xl text-center">
             <div className="mb-4 inline-flex items-center gap-2 rounded-full bg-primary/10 px-3 py-1 text-xs font-medium text-primary">
               <Sparkles className="h-3 w-3" aria-hidden />
-              Two ways to work together
+              How a project runs
             </div>
 
             <h2
