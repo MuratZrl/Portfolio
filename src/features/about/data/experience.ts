@@ -30,16 +30,17 @@ export const EXPERIENCE_ITEMS = [
   {
     id: "exp-alutem",
     kind: "work",
-    org: "SZ Metal",
+    org: "Alutem (SZ Metal)",
     role: "Full-Stack Developer",
     location: "Kocaeli",
-    period: { start: "2025-04" },
+    period: { start: "2025-05" },
     summary:
       "Developed and shipped a fullstack admin panel using Next.js 16, TypeScript, Supabase, and Material UI, serving a metal products company with 200+ commits in production.",
     achievements: [
-      "Established role-based access control with 3 permission levels, Row Level Security across all database tables, IP-based route protection, and server-side session validation.",
+      "Built a Ticimax sync that imports supplier stock and pricing from XML and updates the store through the Ticimax SOAP API. It replaced 2-3 hours of daily manual work: 160+ daily runs since June 2026, zero failed.",
+      "Established role-based access control across four roles (SuperAdmin, Admin, Manager, User), Row Level Security across all database tables, IP-based route protection, and server-side session validation.",
       "Built a real-time analytics dashboard integrating live metal price data, interactive charts (Line, Bar, Pie, Gauge), and date range filtering using MUI X-Charts.",
-      "Engineered a complete product catalog system supporting category hierarchies, variant filtering, media uploads (images & PDFs), and full CRUD operations.",
+      "Engineered a complete product catalog system supporting category hierarchies, variant filtering, and media uploads (images & PDFs).",
       "Delivered client management module with trend charts, data tables, and PDF report generation. Launched on Vercel with automated CI pipeline.",
     ],
     tags: [
@@ -59,7 +60,7 @@ export const EXPERIENCE_ITEMS = [
     org: "Pavotek",
     role: "IT Intern",
     location: "Istanbul",
-    period: { start: "2024-07", end: "2024-08" },
+    period: { start: "2024-07", end: "2024-09" },
     summary:
       "Completed IT internship at a defense sector company, supporting Active Directory management and network infrastructure documentation for 50+ users.",
     achievements: [

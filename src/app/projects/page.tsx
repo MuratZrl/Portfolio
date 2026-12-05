@@ -7,6 +7,11 @@ import { ProjectCard } from "@/components/ProjectCard";
 import { numberWord } from "@/lib/number-words";
 import { getAllCategories, getAllProjects, getProjectStats } from "@/constants/projects";
 import ProjectsExplorer from "@/features/projects/sections/ProjectsExplorer.client";
+import {
+  alt as twitterImageAlt,
+  size as twitterImageSize,
+  contentType as twitterImageType,
+} from "@/app/twitter-image";
 
 /**
  * Both strings below counted the projects by hand, and one of them had already
@@ -19,6 +24,10 @@ import ProjectsExplorer from "@/features/projects/sections/ProjectsExplorer.clie
  * work only.
  */
 const stats = getProjectStats();
+
+/** Shared by the Open Graph and Twitter blocks so the two cannot drift. */
+const SOCIAL_DESCRIPTION =
+  "Client work and personal projects. What each one does and what it runs on.";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -38,8 +47,31 @@ export const metadata: Metadata = {
     siteName: "Murat Zorlu",
     locale: "en_US",
     title: "Projects",
-    description:
-      "Client work and personal projects. What each one does and what it runs on.",
+    description: SOCIAL_DESCRIPTION,
+  },
+  /**
+   * Same reason as openGraph: without a twitter block of its own the page
+   * inherited the root layout's, so a share of /projects carried the
+   * site-wide title and description.
+   *
+   * `images` is spelled out because declaring this block stops the page
+   * inheriting the root's file-based twitter-image.tsx, and the build then
+   * emitted no twitter:image at all. The values come from that file so the
+   * alt text and dimensions cannot drift from the image it serves.
+   */
+  twitter: {
+    card: "summary_large_image",
+    title: "Projects",
+    description: SOCIAL_DESCRIPTION,
+    images: [
+      {
+        url: "/twitter-image",
+        alt: twitterImageAlt,
+        width: twitterImageSize.width,
+        height: twitterImageSize.height,
+        type: twitterImageType,
+      },
+    ],
   },
 };
 
@@ -51,10 +83,9 @@ export const metadata: Metadata = {
  * data.ts, and now the surrounding project objects never reach the browser
  * either.
  *
- * The page is ordered for a business owner shopping for a website, not for a
- * recruiter: the small business demo sites come first (see the note on
- * PROJECTS in constants/projects/data.ts), the client dashboards and personal
- * builds after them.
+ * Order comes from PROJECTS (see the note in constants/projects/data.ts):
+ * paid client work first, personal builds after it. The demo sites that used
+ * to lead the list live on /ornekler now.
  */
 export default function ProjectsPage(): React.JSX.Element {
   const projects = getAllProjects();
