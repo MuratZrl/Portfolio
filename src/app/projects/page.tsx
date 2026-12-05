@@ -8,6 +8,11 @@ import { numberWord } from "@/lib/number-words";
 import { getAllCategories, getAllProjects, getProjectStats } from "@/constants/projects";
 import ProjectsExplorer from "@/features/projects/sections/ProjectsExplorer.client";
 import {
+  alt as ogImageAlt,
+  size as ogImageSize,
+  contentType as ogImageType,
+} from "@/app/opengraph-image";
+import {
   alt as twitterImageAlt,
   size as twitterImageSize,
   contentType as twitterImageType,
@@ -40,6 +45,11 @@ export const metadata: Metadata = {
    * The openGraph block exists for `url`. Without one here the page inherited
    * the root layout's wholesale, so the listing advertised og:url "/" and the
    * site-wide title: a share of /projects previewed as the home page.
+   *
+   * Declaring the block also stops the page inheriting the root's file-based
+   * opengraph-image.tsx, so the page shipped with no og:image and LinkedIn
+   * or Facebook previews had no picture. `images` points at that route
+   * explicitly, with alt and size read from the file that renders it.
    */
   openGraph: {
     type: "website",
@@ -48,6 +58,15 @@ export const metadata: Metadata = {
     locale: "en_US",
     title: "Projects",
     description: SOCIAL_DESCRIPTION,
+    images: [
+      {
+        url: "/opengraph-image",
+        alt: ogImageAlt,
+        width: ogImageSize.width,
+        height: ogImageSize.height,
+        type: ogImageType,
+      },
+    ],
   },
   /**
    * Same reason as openGraph: without a twitter block of its own the page

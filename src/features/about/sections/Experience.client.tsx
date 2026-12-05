@@ -9,8 +9,8 @@ import {
   ExternalLink, Timer,
 } from "lucide-react";
 
-import type { ExperienceItem, Kind, Period, MonthStr, ExtLink } from "@/features/about/types";
-import { EXPERIENCE_ITEMS } from "@/features/about/data/experience";
+import type { TimedExperienceItem, Kind, Period, MonthStr, ExtLink } from "@/features/about/types";
+import { toMonthIndex } from "@/features/about/lib/period";
 
 /* ────────────────────────────── Kind config ─────────────────────────────── */
 
@@ -51,8 +51,15 @@ const KIND_CONFIG: Record<Kind, {
 
 /* ────────────────────────────── Component ───────────────────────────────── */
 
+/**
+ * `items` is required and arrives with each duration label already computed
+ * (see durationLabel in features/about/lib/period.ts). It used to default to
+ * EXPERIENCE_ITEMS and work the label out here with `new Date()`, which is
+ * what made the static HTML and the hydrated client disagree once the month
+ * changed.
+ */
 type ExperienceTimelineProps = {
-  items?: readonly ExperienceItem[];
+  items: readonly TimedExperienceItem[];
   className?: string;
 };
 
@@ -64,7 +71,7 @@ type ExperienceTimelineProps = {
  * assistive tech by aria-label instead.
  */
 export default function ExperienceTimeline({
-  items = EXPERIENCE_ITEMS,
+  items,
   className,
 }: ExperienceTimelineProps): React.JSX.Element {
   const [activeKind, setActiveKind] = React.useState<Kind | "all">("all");
@@ -175,12 +182,11 @@ function TimelineCard({
   item,
   index,
 }: {
-  item: ExperienceItem;
+  item: TimedExperienceItem;
   index: number;
 }): React.JSX.Element {
   const cfg = KIND_CONFIG[item.kind];
   const Icon = cfg.icon;
-  const duration = durationHuman(item.period);
 
   return (
     <div
@@ -236,7 +242,7 @@ function TimelineCard({
           ) : null}
           <span className="inline-flex items-center gap-1.5">
             <Timer className="size-3.5" aria-hidden />
-            {duration}
+            {item.duration}
           </span>
         </div>
 
@@ -379,27 +385,4 @@ function comparePeriod(a: Period, b: Period): number {
     return bEnd - aEnd;
   }
   return bNum - aNum;
-}
-
-function toMonthIndex(s: `${number}-${MonthStr}`): number {
-  const [yStr, mStr] = s.split("-") as [string, MonthStr];
-  return Number(yStr) * 12 + (Number(mStr) - 1);
-}
-
-function durationHuman(period: Period): string {
-  const start = toMonthIndex(period.start);
-  const end = period.end ? toMonthIndex(period.end) : currentMonthIndex();
-  const months = Math.max(0, end - start + 1);
-  const years = Math.floor(months / 12);
-  const rem = months % 12;
-  const parts: string[] = [];
-  if (years > 0) parts.push(`${years} ${years === 1 ? "year" : "years"}`);
-  if (rem > 0) parts.push(`${rem} ${rem === 1 ? "month" : "months"}`);
-  if (parts.length === 0) return "< 1 month";
-  return parts.join(" ");
-}
-
-function currentMonthIndex(): number {
-  const d = new Date();
-  return d.getFullYear() * 12 + d.getMonth();
 }

@@ -20,7 +20,7 @@ const stats = getProjectStats();
  */
 const SOCIAL_DESCRIPTION =
   `I build the internal tools companies run on. Next.js, NestJS, Go and PostgreSQL. ` +
-  `${numberWord(stats.client, { capitalize: true })} client systems in daily production use.`;
+  `${numberWord(stats.client, { capitalize: true })} production systems in daily use.`;
 
 export const metadata: Metadata = {
   /**

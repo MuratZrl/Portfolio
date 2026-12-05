@@ -24,7 +24,7 @@ export const ABOUT_DEFAULTS: AboutIntroDefaults = {
   availability: "available",
   bio: [
     "Fullstack developer with production experience in Next.js, NestJS, Go and PostgreSQL.",
-    `Delivered ${clientCount} client systems that run in production for businesses in Turkey.`,
+    `Delivered ${clientCount} production systems for businesses in Turkey.`,
   ],
   highlights: [
     "Fullstack apps with Next.js, NestJS & PostgreSQL",
