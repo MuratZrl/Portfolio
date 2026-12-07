@@ -21,8 +21,8 @@ import { ProjectCard } from "@/components/ProjectCard";
 const stats = getProjectStats();
 
 const DEFAULT_SUBHEADING =
-  `${numberWord(stats.client, { capitalize: true })} built for paying clients, ` +
-  `${numberWord(stats.personal)} built for me. The client ones are in daily use.`;
+  `${numberWord(stats.client, { capitalize: true })} running in production for real businesses, ` +
+  `${numberWord(stats.personal)} built for me. The ${numberWord(stats.client)} are in daily use.`;
 
 type FeaturedProjectsProps = {
   heading?: string;

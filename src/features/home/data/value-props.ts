@@ -47,7 +47,7 @@ export const DEFAULT_ITEMS = [
       `TypeScript strict in every TypeScript project, and no ts-ignore anywhere in the ` +
       `public repos. ${numberWord(stats.publicRepos, { capitalize: true })} of the ` +
       `${numberWord(stats.total)} projects have public repos. Read the source instead of ` +
-      `taking my word for it. The client work is private, and the project cards say exactly ` +
+      `taking my word for it. The professional work is private, and the project cards say exactly ` +
       `what is being held back and why.`,
     highlights: [
       "strict: true in every tsconfig",

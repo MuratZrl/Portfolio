@@ -32,7 +32,7 @@ const stats = getProjectStats();
 
 /** Shared by the Open Graph and Twitter blocks so the two cannot drift. */
 const SOCIAL_DESCRIPTION =
-  "Client work and personal projects. What each one does and what it runs on.";
+  "Professional work and personal projects. What each one does and what it runs on.";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -124,8 +124,8 @@ export default function ProjectsPage(): React.JSX.Element {
     <Page
       title="Projects"
       description={
-        `Client work first, then personal projects. ` +
-        `${numberWord(stats.clientPrivate, { capitalize: true })} of the client builds are private, ` +
+        `Professional work first, then personal projects. ` +
+        `${numberWord(stats.clientPrivate, { capitalize: true })} of the professional builds are private, ` +
         `and each card says why.`
       }
     >
