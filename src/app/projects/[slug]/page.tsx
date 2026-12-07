@@ -542,7 +542,7 @@ function NavCard({
   const thumbSrc = (project.image?.src ?? "").trim() || null;
   const thumbAlt = project.image?.alt ?? `${project.title} screenshot`;
   const provenance =
-    project.sector === "demo" ? "Demo site" : project.sector === "personal" ? null : "Client work";
+    project.sector === "demo" ? "Demo site" : project.sector === "personal" ? null : "Professional work";
 
   return (
     <article

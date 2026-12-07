@@ -53,7 +53,7 @@ export function ProjectCard({ project, headingLevel }: ProjectCardProps): React.
   // The provenance mark beside the sector label. Paid work says so; a demo
   // says so with the same device, so the two never get confused. Personal
   // projects carry it in the sectorLabel itself and get nothing extra.
-  const provenance = isPaid ? "Client work" : isDemo ? "Demo site" : null;
+  const provenance = isPaid ? "Professional work" : isDemo ? "Demo site" : null;
 
   return (
     <article

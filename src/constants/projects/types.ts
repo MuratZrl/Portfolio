@@ -124,7 +124,7 @@ export type ProjectVariants = {
  * (see ProjectCard); what remains is the paid/unpaid split the card reads.
  * `personal` and `demo` are the two unpaid values. `demo` is a site built to
  * show prospective clients what they would get: no client, no invoice, so it
- * must never render the "Client work" mark. The industry it targets is
+ * must never render the "Professional work" mark. The industry it targets is
  * carried by `sectorLabel` text ("Beauty salon", "Coffee shop").
  */
 export type ProjectSector = "metal" | "property" | "commerce" | "personal" | "demo";
@@ -165,7 +165,7 @@ export type Project = {
   /** Shown in the slab's slot on projects that have a public artifact instead. */
   caption?: string;
   /**
-   * Project type as a display string ("Client work", "Personal project",
+   * Project type as a display string ("Professional work", "Personal project",
    * "Demo site"). Rendered as the Type row of the detail page's spec sheet.
    * The card derives the same word from `sector`; keep the two in step.
    * `variant` is currently unused: the thumbnail badge it was written for

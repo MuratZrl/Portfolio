@@ -30,7 +30,7 @@ export const PROJECTS: readonly Project[] = [
     sector: "property",
     sectorLabel: "Real estate",
     caption: "The whole site is public. The screenshot is the live home page.",
-    badge: { label: "Client work", variant: "accent" },
+    badge: { label: "Professional work", variant: "accent" },
     image: { src: "/images/projects/yurtsever-emlak.png", alt: "Yurtsever Emlak home page: the Tuzla headline and WhatsApp button beside office photographs, with the five office names along the foot" },
     links: {
       demo: { href: "https://yurtseveremlak.com", label: "Live" },
@@ -52,7 +52,7 @@ export const PROJECTS: readonly Project[] = [
     sector: "metal",
     sectorLabel: "Metal manufacturing",
     withheld: { rows: 3, reason: "Withheld: this is SZMetal's operations data." },
-    badge: { label: "Client work", variant: "accent" },
+    badge: { label: "Professional work", variant: "accent" },
     image: { src: "/images/projects/szmetal-admin-panel.png", alt: "SZMetal admin panel dashboard" },
     gallery: [
       { src: "/images/projects/szmetal-dashboard.png", alt: "SZMetal dashboard with exchange rates, activity feed and charts" },
@@ -77,7 +77,7 @@ export const PROJECTS: readonly Project[] = [
     sector: "property",
     sectorLabel: "Real estate",
     caption: "The public site is live. The admin panel behind it isn't.",
-    badge: { label: "Client work", variant: "accent" },
+    badge: { label: "Professional work", variant: "accent" },
     image: { src: "/images/projects/yenigunemlak.png", alt: "Yenigün Emlak property listings with map search" },
     gallery: [
       { src: "/images/projects/yenigun-istatistik.png", alt: "Yenigun Emlak analytics panel showing Search Console CTR, queries and country breakdown" },
@@ -101,8 +101,8 @@ export const PROJECTS: readonly Project[] = [
     category: "Ops dashboard",
     sector: "commerce",
     sectorLabel: "E-commerce",
-    withheld: { rows: 3, reason: "Withheld: supplier data for an e-commerce client." },
-    badge: { label: "Client work", variant: "accent" },
+    withheld: { rows: 3, reason: "Withheld: supplier data for my employer's e-commerce store." },
+    badge: { label: "Professional work", variant: "accent" },
     image: { src: "/images/projects/ticimax-dashboard.png", alt: "Ticimax sync dashboard" },
     links: {
       repo: { href: "#", label: "Private repo", isPrivate: true },

@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   title: "Projects",
   description:
     `${numberWord(stats.total, { capitalize: true })} projects: ` +
-    `${numberWord(stats.client)} built for paying clients, ${numberWord(stats.personal)} personal. ` +
+    `${numberWord(stats.client)} running in production for real businesses, ${numberWord(stats.personal)} personal. ` +
     `What each one does and what it runs on.`,
   alternates: { canonical: "/projects" },
   /**
