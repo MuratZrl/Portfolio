@@ -9,9 +9,9 @@ import { CONTACT_PHONE, whatsappHref, NEW_TAB_NOTE } from "@/constants/contact";
 
 /* ────────────────────────────── Data ────────────────────────────── */
 
-// CONTACT_PHONE, whatsappHref and NEW_TAB_NOTE moved to @/constants/contact
-// when /ornekler needed the same number and the same closing CTA. Every CTA
-// on this section still builds from that one `e164`.
+// CONTACT_PHONE, whatsappHref and NEW_TAB_NOTE live in @/constants/contact
+// because /ornekler uses the same number and the same closing CTA. Every CTA
+// on this section builds from that one `e164`.
 
 type PackageItem = {
   id: string;

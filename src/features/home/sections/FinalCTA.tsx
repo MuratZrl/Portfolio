@@ -27,12 +27,9 @@ export default function FinalCta({
       aria-labelledby={headingId}
       className={cn("py-10 sm:py-12", className)}
     >
-      {/* Soft-UI plate. The previous version layered three infinitely
-          animating blurred blobs behind frosted glass: they animated `top`
-          and `left` (layout-triggering, forever), used 80-100px blurs, and
-          were painted in the OLD accent blue. Removed rather than
-          repainted — an aurora-gradient wash is a different aesthetic from
-          soft-UI, and it was decoration costing real paint work. */}
+      {/* Soft-UI plate, with nothing animated behind it. An aurora-gradient
+          wash is a different aesthetic from soft-UI, and blurred blobs
+          animating forever are decoration that costs real paint work. */}
       <div className="plate overflow-hidden">
         <div className="px-6 py-12 sm:px-10 sm:py-16">
           {/* Header */}

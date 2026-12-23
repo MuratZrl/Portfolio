@@ -6,15 +6,15 @@ import { getProjectStats } from "@/constants/projects";
 
 // Both numbers in the "Open where it can be" claim come from the project
 // data: how many entries carry a public repo link, and how many entries
-// there are. Typed out by hand, the claim went stale the moment either
+// there are. Typed out by hand, the claim would go stale the moment either
 // changed, on the one card that invites the reader to go and check it.
 const stats = getProjectStats();
 
 /**
- * "How I build" — three claims, each verifiable by the reader in under thirty
- * seconds without leaving the site. The old `stat` slot is gone: "A11y score
- * 90+/100" and "Bug rate ↓" were self-reported numbers with no artifact behind
- * them. `check` replaces it with an instruction the reader can act on.
+ * "How I build": three claims, each verifiable by the reader in under thirty
+ * seconds without leaving the site. Each carries a `check`, an instruction
+ * the reader can act on, rather than a self-reported number with no artifact
+ * behind it.
  */
 export const DEFAULT_ITEMS = [
   {

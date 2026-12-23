@@ -1,9 +1,9 @@
 // src/features/about/sections/AboutIntro.client.tsx
 //
 // Server component. Nothing here is interactive: no state, no effects, no
-// handlers. The only thing that required "use client" was React.useId() for
-// the heading id, and there is exactly one AboutIntro per page, so a module
-// constant does the same job without shipping the component to the browser.
+// handlers. The heading id is a module constant rather than React.useId():
+// there is exactly one AboutIntro per page, and a constant does the job
+// without shipping the component to the browser.
 
 import React from "react";
 import Link from "next/link";
@@ -50,9 +50,7 @@ export default function AboutIntro(props: AboutIntroProps): React.JSX.Element {
 
   return (
     <section aria-labelledby={HEADING_ID} className={cn(className)}>
-      {/* .plate already carries the border and the 16px radius, so the old
-          `rounded-2xl border` alongside it was overriding the token with the
-          same value by hand. */}
+      {/* .plate already carries the border and the 16px radius. */}
       <div className="plate p-6 sm:p-8">
         <div className="space-y-8">
 
@@ -89,7 +87,7 @@ export default function AboutIntro(props: AboutIntroProps): React.JSX.Element {
           </header>
 
           {/* Same button pair as the home hero: filled primary, hairline
-              ghost. The shadcn Button variants are gone. */}
+              ghost. */}
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href={primary.href}
@@ -186,9 +184,9 @@ export default function AboutIntro(props: AboutIntroProps): React.JSX.Element {
 /**
  * A panel pressed into the plate it sits on, which is what .recessed is for.
  *
- * The old version carried `interactive` plus a hover border change on an
- * element that is not a link, a button, or focusable by anything. It
- * advertised an affordance that does not exist, so both are gone.
+ * No `interactive` and no hover state: this is not a link, a button, or
+ * focusable by anything, so either would advertise an affordance that does
+ * not exist.
  */
 function StatCard({
   label,

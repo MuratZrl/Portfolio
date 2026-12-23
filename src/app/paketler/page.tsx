@@ -6,8 +6,9 @@ import { Page } from "@/components/layout/Page";
 import Packages from "@/features/packages/sections/Packages";
 
 /**
- * The only Turkish page on the site, and the metadata says so: the audience
- * for a package list is a local business owner searching in Turkish.
+ * One of the two Turkish pages on the site (the other is /ornekler), and the
+ * metadata says so: the audience for a package list is a local business owner
+ * searching in Turkish.
  */
 export const metadata: Metadata = {
   title: "Paketler",

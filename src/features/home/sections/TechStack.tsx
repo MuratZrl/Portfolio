@@ -9,11 +9,11 @@ import type { TechStackProps } from "@/features/home/types/tech-stack";
 /**
  * A reference index, not a feature section.
  *
- * Four cards for 24 short strings was mostly padding. One flat block, one
- * line per group, items inline. The per-item annotations are dropped rather
- * than moved to `title` — a title attribute is invisible to keyboard and
- * touch users, so it would be decoration pretending to be information, and
- * the "what I use it for" depth already lives on the project pages.
+ * One flat block, one line per group, items inline: cards for this many
+ * short strings would be mostly padding. Items carry no annotations, not
+ * even in `title`. A title attribute is invisible to keyboard and touch
+ * users, so it would be decoration pretending to be information, and the
+ * "what I use it for" depth already lives on the project pages.
  *
  * Server component — nothing here is interactive.
  */

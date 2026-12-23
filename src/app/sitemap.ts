@@ -24,10 +24,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${SITE_URL}/contact`, lastModified, changeFrequency: "monthly", priority: 0.8 },
   ];
 
-  // /projects/salon-aura and /projects/cafe-kavella are deliberately absent.
-  // They left PROJECTS when the demo sites moved to /ornekler, so they drop
-  // out of the loop below on their own, and next.config.ts 308s both URLs. A
-  // sitemap that still listed them would be advertising two redirects.
+  // /projects/salon-aura and /projects/cafe-kavella are deliberately absent:
+  // next.config.ts 308s both to /ornekler, and a sitemap that listed them
+  // would be advertising two redirects.
 
   // Every project detail page, from the same getAllProjects() the /projects
   // listing renders and the same array generateStaticParams prerenders from.

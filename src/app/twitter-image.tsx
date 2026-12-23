@@ -6,8 +6,7 @@
 // statically parses these fields and refuses re-exports.
 //
 // No `runtime` export: the default (Node.js) is what lets this prerender at
-// build time, now that the shared renderer reads its fonts off disk instead
-// of fetching them per request.
+// build time, because the shared renderer reads its fonts off disk.
 
 export const alt = "Murat Zorlu: I build the internal tools companies run on";
 

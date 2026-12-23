@@ -1,9 +1,9 @@
 // src/constants/contact.ts
 //
 // The one phone number the Turkish pages call to action with, and the single
-// builder for its wa.me links. It lived inside the Packages section until
-// /ornekler needed the same number and the same CTA at the foot of its page;
-// copying either would have left two places to edit when the number changes.
+// builder for its wa.me links. Shared because /paketler and /ornekler use the
+// same number and the same CTA: a copy in each would leave two places to edit
+// when the number changes.
 
 /**
  * `e164` is digits only, country code first, no plus and no spaces, which is

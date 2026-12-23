@@ -29,6 +29,21 @@ const SUBJECT_OPTIONS: ReadonlyArray<{ value: SubjectValue; label: string }> = [
   { value: "hiring", label: "Hiring" },
 ];
 
+/** The fields a visitor can see and correct, in tab order. No honeypot. */
+const VISIBLE_FIELDS = ["name", "email", "subject", "message"] as const satisfies ReadonlyArray<
+  keyof ContactInput
+>;
+
+/**
+ * Error body from POST /api/contact (see submitContact in ../submit.ts).
+ * `issues` is only on the 400 returned for a schema failure, and is zod's
+ * flatten() shape: an array of messages per field.
+ */
+type ErrorResponse = {
+  message?: string;
+  issues?: { fieldErrors?: Partial<Record<keyof ContactInput, string[]>> };
+};
+
 export default function ContactForm(): React.JSX.Element {
   const form = useForm<ContactInput>({
     resolver: zodResolver(ContactSchema),
@@ -67,11 +82,9 @@ export default function ContactForm(): React.JSX.Element {
    * lifetime of the page and the fetch path below owns the result.
    *
    * Without JS the browser POSTs the form natively to the action, and the
-   * response is this page re-rendered with the outcome in `actionState`. That
-   * replaces the old arrangement, where the native POST went to
-   * /api/contact and came back as a 303 to /contact?sent=1 for the page to
-   * read server-side. No redirect, no query parameter, so /contact no longer
-   * has a reason to render dynamically.
+   * response is this page re-rendered with the outcome in `actionState`. No
+   * redirect and no query parameter, so /contact has no reason to render
+   * dynamically.
    */
   const [actionState, formAction] = React.useActionState(
     contactFormAction,
@@ -89,8 +102,7 @@ export default function ContactForm(): React.JSX.Element {
   const inFlightRef = React.useRef<AbortController | null>(null);
 
   function focusFirstError(): void {
-    const order: Array<keyof ContactInput> = ["name", "email", "subject", "message"];
-    for (const key of order) {
+    for (const key of VISIBLE_FIELDS) {
       if (errors[key]) {
         form.setFocus(key);
         break;
@@ -144,20 +156,26 @@ export default function ContactForm(): React.JSX.Element {
       if (!res.ok) {
         const fallback = "Something went wrong.";
         try {
-          const payload: {
-            message?: string;
-            fieldErrors?: Partial<Record<keyof ContactInput, string>>;
-          } = await res.json();
+          const payload: ErrorResponse = await res.json();
 
-          if (res.status === 422 && payload.fieldErrors) {
-            (Object.entries(payload.fieldErrors) as Array<[keyof ContactInput, string]>).forEach(
-              ([key, msg]) => {
-                if (msg) form.setError(key, { type: "server", message: msg });
-              },
-            );
+          // A schema failure is a 400 whose `issues.fieldErrors` lists the
+          // messages per field. Put the first one under each visible field.
+          // The other 400s (unparseable body, honeypot) carry no `issues` and
+          // fall through to the banner below.
+          const fieldErrors = res.status === 400 ? payload.issues?.fieldErrors : undefined;
+          const invalid = VISIBLE_FIELDS.flatMap((key) => {
+            const first = fieldErrors?.[key]?.[0];
+            return first ? [{ key, message: first }] : [];
+          });
+
+          if (invalid.length > 0) {
+            invalid.forEach(({ key, message }, i) => {
+              // shouldFocus rather than focusFirstError(): that helper reads
+              // `errors` from this render, which does not hold these yet.
+              form.setError(key, { type: "server", message }, { shouldFocus: i === 0 });
+            });
             setStatus("error");
             setErrorMsg("Please fix the highlighted fields.");
-            focusFirstError();
             return;
           }
 
@@ -204,23 +222,22 @@ export default function ContactForm(): React.JSX.Element {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit, onInvalid)}
-          /* No-JS / pre-hydration fallback, and a real one. A Server Action
-             rather than the old action="/api/contact": React posts the form
-             natively to it, the action returns state, and the response is this
-             page re-rendered with the result in place. POST either way, so the
-             visitor's message still stays out of the URL, browser history and
-             server logs, and a reload does not resubmit it.
+          /* No-JS / pre-hydration fallback, and a real one. A Server Action:
+             React posts the form natively to it, the action returns state, and
+             the response is this page re-rendered with the result in place.
+             POST, so the visitor's message stays out of the URL, browser
+             history and server logs.
 
              With JS, handleSubmit calls preventDefault, which makes React skip
-             the action entirely, so the fetch path below is unchanged. */
+             the action entirely and onSubmit's fetch runs instead. */
           action={formAction}
           className="flex flex-1 flex-col gap-5"
           noValidate
           aria-busy={isSubmitting}
           aria-describedby="contact-required-note"
         >
-          {/* 3.3.2 Labels or Instructions — every field in ContactSchema is
-              required, and nothing said so. */}
+          {/* WCAG 3.3.2 Labels or Instructions: every field in ContactSchema
+              is required, so the form says so. */}
           <p
             id="contact-required-note"
             className="text-[length:var(--text-body-sm)] text-[color:var(--text-muted)]"
@@ -383,9 +400,7 @@ export default function ContactForm(): React.JSX.Element {
           />
 
           {/* Status messages. Driven by the resolved pair above, so the same
-              slot serves the fetch result and the Server Action result: the
-              no-JS banner that used to sit above the form on /contact now
-              lands here, with its wording unchanged. */}
+              slot serves the fetch result and the Server Action result. */}
           {resolvedStatus === "success" && (
             <div
               role="status"

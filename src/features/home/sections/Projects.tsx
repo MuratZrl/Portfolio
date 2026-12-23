@@ -9,14 +9,12 @@ import { getFeaturedProjects, getProjectStats, type Project } from "@/constants/
 import { ProjectCard } from "@/components/ProjectCard";
 
 /**
- * Counts read off PROJECTS, not typed in. The subheading and the link used to
- * say "Three built for paying clients" and "All eight projects" in literal
- * text, so adding a project made both of them wrong with nothing to catch it.
+ * Counts read off PROJECTS, not typed in. In literal text ("Three built for
+ * paying clients", "All eight projects"), adding a project would make the
+ * subheading and the link wrong with nothing to catch it.
  *
- * The demo clause that used to close this sentence is gone with the demo
- * sites themselves: they are sample sites rather than projects and now live
- * on /ornekler, so stats.demo is zero and the sentence would have read "plus
- * zero demo sites".
+ * No demo clause closes the sentence. The sample sites live on /ornekler, so
+ * stats.demo is zero and it would read "plus zero demo sites".
  */
 const stats = getProjectStats();
 

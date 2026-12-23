@@ -31,9 +31,9 @@ export type ProjectLink = {
  * stack (the cards already carry `tags`).
  *
  * The union holds exactly the members in use. A category nobody is assigned
- * to renders no pill and describes nothing, so it does not belong here; the
- * previous version carried four such members and one label ("Full-Stack")
- * that held five of eight projects and therefore filtered nothing.
+ * to renders no pill and describes nothing, so it does not belong here.
+ * Neither does a catch-all label ("Full-Stack") that holds most of the
+ * projects and therefore filters nothing.
  *
  * - "Business site": static marketing site, no server and no database.
  * - "Ops dashboard": internal tool over a database this repo owns, used by
@@ -120,8 +120,8 @@ export type ProjectVariants = {
 };
 
 /**
- * Which client sector a project belongs to. The colour it once drove is gone
- * (see ProjectCard); what remains is the paid/unpaid split the card reads.
+ * Which client sector a project belongs to. It drives no colour (see
+ * ProjectCard); the card reads it for the paid/unpaid split.
  * `personal` and `demo` are the two unpaid values. `demo` is a site built to
  * show prospective clients what they would get: no client, no invoice, so it
  * must never render the "Professional work" mark. The industry it targets is

@@ -18,10 +18,10 @@ export function toMonthIndex(s: `${number}-${MonthStr}`): number {
  *
  * `now` is a parameter rather than a `new Date()` in here, so the one place
  * that decides what "today" is stays the caller: app/about/page.tsx, on the
- * server. The label used to be computed inside the client timeline, which put
- * the build month into the static HTML and then recomputed it in the browser.
- * Once the month rolled over the two disagreed and React reported a hydration
- * mismatch.
+ * server. Computed inside the client timeline, the label would put the build
+ * month into the static HTML and then be recomputed in the browser. Once the
+ * month rolled over the two would disagree and React would report a
+ * hydration mismatch.
  *
  * The month is read in UTC so a build on a local machine and a regeneration
  * on Vercel agree. An Istanbul visitor sees the label turn over at 03:00 on

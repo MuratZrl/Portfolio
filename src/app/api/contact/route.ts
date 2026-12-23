@@ -8,19 +8,15 @@ export const runtime = "nodejs";
 type OkPayload = { ok: true };
 
 /**
- * The JS path, and now the only thing this route serves: JSON in, JSON out.
- * ContactForm's fetch call is unchanged, and so are the status codes and
- * payload shapes it reads.
+ * The JS path, and the only thing this route serves: JSON in, JSON out, for
+ * ContactForm's fetch call.
  *
- * It used to carry a second path as well. A native form POST arrives
- * urlencoded, and a browser doing one cannot read a JSON body, it renders it
- * as text on a blank page; so a form-encoded request was answered with a 303
- * back to /contact?sent=1 or ?error=<code>. That is gone. The no-JS path is a
- * Server Action (src/features/contact/actions.ts), which renders its result
- * into the page directly, so there is no redirect, no query parameter, and
- * nothing left to force /contact to render dynamically.
+ * A native form POST does not come here. A browser doing one cannot read a
+ * JSON body (it renders it as text on a blank page), so the no-JS path is a
+ * Server Action (src/features/contact/actions.ts) that renders its result
+ * into the page.
  *
- * Both paths still run the same validation, honeypot and rate limiting:
+ * Both paths run the same validation, honeypot and rate limiting:
  * submitContact is the shared half.
  */
 export async function POST(req: NextRequest): Promise<NextResponse> {

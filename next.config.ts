@@ -15,11 +15,8 @@ const isDev = process.env.NODE_ENV === "development";
 // 'unsafe-eval' is dev-only: React uses eval for server-error stacks in
 // development, never in production.
 //
-// img-src 'self' is now literally true: every image on the site is a local
-// file under public/images. The placehold.co fallback that used to sit behind
-// project cards is gone, and with it the images.remotePatterns entry that
-// allowed it. Note that the fallback was rendered with `unoptimized`, so it
-// bypassed /_next/image and this directive would have blocked it outright.
+// img-src 'self' is literally true: every image on the site is a local file
+// under public/images, so there is no images.remotePatterns entry either.
 const csp = [
   "default-src 'self'",
   `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,

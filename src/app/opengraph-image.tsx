@@ -35,12 +35,11 @@ export const contentType = "image/png";
 // are TTFs rather than the WOFF2 that next/font serves the browser.
 //
 // The files are vendored in src/app/_fonts/ and read off disk, NOT fetched.
-// They were previously pulled from fonts.gstatic.com on every request, which
-// forced this route (and twitter-image, which re-exports it) out of static
-// generation: a route that awaits a network call cannot be prerendered. That
-// put three third-party round trips on the critical path of every link-preview
-// scrape, so a Google Fonts outage or latency spike broke social cards
-// site-wide. Reading locally means the whole image is built once, at build.
+// A route that awaits a network call cannot be prerendered, so pulling them
+// from fonts.gstatic.com would force this route (and twitter-image, which
+// re-exports it) out of static generation and put Google Fonts on the
+// critical path of every link-preview scrape. Reading locally means the whole
+// image is built once, at build.
 //
 // `_fonts` has a leading underscore, so the App Router treats it as a private
 // folder and never routes it; the files are build-time inputs and are not

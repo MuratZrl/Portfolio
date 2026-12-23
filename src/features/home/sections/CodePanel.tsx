@@ -14,7 +14,7 @@ import { cn } from "@/lib/utils";
  * lines and Promise.all takes one ping per line. Whitespace and line breaks
  * are the only difference — every token, identifier and comment word is
  * unchanged, including the absent trailing comma after the second ping.
- * Longest line is now 60 chars.
+ * Longest line is 60 chars.
  */
 const SNIPPET = `async connectToRedis(): Promise<void> {
   const url = process.env.REDIS_URL;

@@ -15,13 +15,12 @@ import { toMonthIndex } from "@/features/about/lib/period";
 /* ────────────────────────────── Kind config ─────────────────────────────── */
 
 /**
- * `badge` was text-[color:var(--edge)] for freelance, which is 3.32:1 on the
- * card surface: a real AA failure on body-sized label text, not a near miss.
- * --edge is a boundary token, sized for the 3:1 non-text threshold, and it was
- * being used to colour words. Freelance takes --text-muted now.
+ * The freelance `badge` takes --text-muted, not --edge. --edge is a boundary
+ * token, sized for the 3:1 non-text threshold: as text it is 3.32:1 on the
+ * card surface, an AA failure on body-sized label text.
  *
- * Losing the third colour costs nothing, because colour was never the channel
- * here: every badge carries its own icon and its own label text.
+ * Two kinds sharing the accent costs nothing, because colour is not the
+ * channel here: every badge carries its own icon and its own label text.
  */
 const KIND_CONFIG: Record<Kind, {
   label: string;
@@ -53,10 +52,9 @@ const KIND_CONFIG: Record<Kind, {
 
 /**
  * `items` is required and arrives with each duration label already computed
- * (see durationLabel in features/about/lib/period.ts). It used to default to
- * EXPERIENCE_ITEMS and work the label out here with `new Date()`, which is
- * what made the static HTML and the hydrated client disagree once the month
- * changed.
+ * (see durationLabel in features/about/lib/period.ts). Working the label out
+ * here with `new Date()` would make the static HTML and the hydrated client
+ * disagree once the month changed.
  */
 type ExperienceTimelineProps = {
   items: readonly TimedExperienceItem[];
@@ -64,11 +62,9 @@ type ExperienceTimelineProps = {
 };
 
 /**
- * The section heading and subheading are deleted, not rewritten. This sits
- * under the /about h1, so the timeline is self-describing, and the old
- * subhead ("Product-focused processes, measurable outcomes.") was exactly the
- * unfalsifiable register the copy rules ban. The section is named for
- * assistive tech by aria-label instead.
+ * No section heading or subheading. This sits under the /about h1, so the
+ * timeline is self-describing. The section is named for assistive tech by
+ * aria-label instead.
  */
 export default function ExperienceTimeline({
   items,
@@ -135,8 +131,7 @@ export default function ExperienceTimeline({
 
       {sorted.length > 0 ? (
         <div className="relative">
-          {/* Was a bg-gradient-to-b from-primary/30 via-border to-transparent.
-              A hairline rule is what --edge-soft is for. */}
+          {/* A hairline rule, which is what --edge-soft is for. */}
           <div
             aria-hidden
             className="pointer-events-none absolute bottom-2 left-[15px] top-2 w-px bg-[var(--edge-soft)]"
@@ -172,11 +167,9 @@ export default function ExperienceTimeline({
  * The reveal is [data-enter], the system's entrance animation, driven by the
  * --i stagger custom property.
  *
- * It replaces a per-card IntersectionObserver plus useState plus a
- * transition-[opacity,transform] utility and a hand-computed transitionDelay.
- * One behaviour change worth knowing: the old version waited until a card
- * scrolled into view, this one runs on mount like every other entrance on the
- * site. Both are covered by the prefers-reduced-motion block in globals.
+ * It runs on mount, like every other entrance on the site, rather than when
+ * a card scrolls into view, and it is covered by the prefers-reduced-motion
+ * block in globals.
  */
 function TimelineCard({
   item,
@@ -205,9 +198,9 @@ function TimelineCard({
       </span>
 
       {/* .plate, and deliberately NOT .interactive. This card is not a link
-          and not focusable; the old version carried `interactive` plus a
-          hover border and shadow, advertising a click target that does not
-          exist. The links inside it are the interactive parts. */}
+          and not focusable, so a hover border and shadow would advertise a
+          click target that does not exist. The links inside it are the
+          interactive parts. */}
       <div className="plate p-5 sm:p-6">
         <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div>
@@ -254,8 +247,8 @@ function TimelineCard({
 
         {item.achievements?.length ? (
           <div className="mb-4">
-            {/* Was text-foreground/70, an opacity knock-back on text. The
-                system has a token for secondary text. */}
+            {/* Text colours come from the tokens, never an opacity
+                knock-back on the foreground. */}
             <p className="mb-2 text-[length:var(--text-body-xs)] font-semibold text-[var(--text)]">
               Key Achievements
             </p>
