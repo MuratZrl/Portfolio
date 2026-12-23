@@ -43,7 +43,8 @@ const sansFont = Instrument_Sans({
 });
 
 /**
- * Declared here rather than imported from `geist/font/mono` for one reason:
+ * Geist Mono, declared here from a vendored file (./fonts) rather than
+ * imported from the `geist` package's `geist/font/mono`, for one reason:
  * `preload`. The package calls next/font/local without that key, so it defaults
  * to true and every page preloads 71,004 bytes at High priority. The only thing
  * on the site that renders in this face is the code sample in CodePanel, which
