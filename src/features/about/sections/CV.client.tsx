@@ -55,9 +55,8 @@ export default function CvSection({
       <div className="plate p-5 sm:p-6">
         <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-center">
           <div className="flex items-center gap-3">
-            {/* The tinted bg-primary/10 square had no token behind it. Same
-                call as the About intro: the icon carries the accent, the
-                container goes away. */}
+            {/* Same call as the About intro: the icon carries the accent,
+                with no tinted container behind it. */}
             <FileText className="size-5 flex-none text-[var(--accent)]" aria-hidden />
             <div>
               <div className="text-[length:var(--text-body-sm)] font-semibold text-[var(--text)]">

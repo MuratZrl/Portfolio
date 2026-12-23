@@ -12,9 +12,9 @@ import type { Project } from "@/constants/projects";
 const MAX_VISIBLE_TAGS = 4;
 
 /**
- * Sector no longer carries a colour. The single accent is reserved for
- * primary actions, links and focus, so industry is communicated by the
- * `sectorLabel` text alone — which is what 1.4.1 wanted anyway.
+ * Sector carries no colour. The single accent is reserved for primary
+ * actions, links and focus, so industry is communicated by the `sectorLabel`
+ * text alone, which is also what WCAG 1.4.1 asks for.
  */
 
 type ProjectCardProps = {

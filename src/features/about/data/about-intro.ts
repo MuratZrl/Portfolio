@@ -10,10 +10,8 @@ import { getProjectStats } from "@/constants/projects";
 
 /**
  * The bio's count comes from the same helper as the page's meta description,
- * so the two cannot disagree again. The hand-typed "two live applications"
- * counted only the client builds with a public URL while the meta counted
- * every client build. AboutIntro renders on the server, so this import does
- * not put PROJECTS in a client bundle.
+ * so the two cannot disagree. AboutIntro renders on the server, so this
+ * import does not put PROJECTS in a client bundle.
  */
 const clientCount = numberWord(getProjectStats().client);
 

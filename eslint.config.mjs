@@ -1,11 +1,9 @@
 // eslint.config.mjs
 //
-// Native flat config. The previous version wrapped `next/core-web-vitals` and
-// `next/typescript` in FlatCompat, which crashed ESLint 9 outright with
-// "TypeError: Converting circular structure to JSON" while it tried to
-// validate the eslintrc-shaped config — so no lint has ever actually run here.
-//
-// Both halves are replaced by their native flat equivalents:
+// Native flat config, not FlatCompat. Wrapping `next/core-web-vitals` and
+// `next/typescript` in FlatCompat crashes ESLint 9 with "TypeError:
+// Converting circular structure to JSON" while it validates the
+// eslintrc-shaped config. The native flat equivalents are used instead:
 //   next/core-web-vitals -> @next/eslint-plugin-next configs["core-web-vitals"]
 //   next/typescript      -> typescript-eslint configs.recommended
 //

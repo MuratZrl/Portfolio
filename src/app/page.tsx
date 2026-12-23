@@ -15,8 +15,8 @@ import FinalCta from "@/features/home/sections/FinalCTA";
 const stats = getProjectStats();
 
 /**
- * Shared by the Open Graph and Twitter descriptions, which carried the same
- * hand-typed "Three client systems in daily production use."
+ * Shared by the Open Graph and Twitter descriptions so the two cannot drift.
+ * The count is read off the project data rather than typed in.
  */
 const SOCIAL_DESCRIPTION =
   `I build the internal tools companies run on. Next.js, NestJS, Go and PostgreSQL. ` +

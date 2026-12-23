@@ -52,7 +52,7 @@ export default function AboutPage(): React.JSX.Element {
       title="About"
       description="Where I've worked, what I shipped, and the CV in full."
     >
-      {/* Page artık H1 veriyor, o yüzden AboutIntro başlığını H2 yapıyoruz */}
+      {/* Page renders the h1, so the AboutIntro heading is an h2. */}
       <AboutIntro />
       <ExperienceTimeline items={experience} />
       <CvSection />

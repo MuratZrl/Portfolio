@@ -19,14 +19,12 @@ import {
 } from "@/app/twitter-image";
 
 /**
- * Both strings below counted the projects by hand, and one of them had already
- * drifted: it called every client build private while one of them had a live
- * public site. Reading the numbers off the data fixes the drift and keeps it
- * fixed.
+ * The meta description and the page description both read their counts off
+ * the project data rather than spelling them out, so neither can drift when
+ * an entry is added.
  *
- * Neither mentions demo sites any more. They are sample sites rather than
- * projects and moved to /ornekler, so this page is client work and personal
- * work only.
+ * Neither mentions sample sites. Those live on /ornekler, so this page is
+ * client work and personal work only.
  */
 const stats = getProjectStats();
 
@@ -42,14 +40,14 @@ export const metadata: Metadata = {
     `What each one does and what it runs on.`,
   alternates: { canonical: "/projects" },
   /**
-   * The openGraph block exists for `url`. Without one here the page inherited
-   * the root layout's wholesale, so the listing advertised og:url "/" and the
-   * site-wide title: a share of /projects previewed as the home page.
+   * The openGraph block exists for `url`. Without one here the page inherits
+   * the root layout's wholesale, so the listing would advertise og:url "/"
+   * and the site-wide title: a share of /projects previewing as the home page.
    *
    * Declaring the block also stops the page inheriting the root's file-based
-   * opengraph-image.tsx, so the page shipped with no og:image and LinkedIn
-   * or Facebook previews had no picture. `images` points at that route
-   * explicitly, with alt and size read from the file that renders it.
+   * opengraph-image.tsx, which would leave LinkedIn and Facebook previews
+   * with no picture. So `images` points at that route explicitly, with alt
+   * and size read from the file that renders it.
    */
   openGraph: {
     type: "website",
@@ -70,12 +68,12 @@ export const metadata: Metadata = {
   },
   /**
    * Same reason as openGraph: without a twitter block of its own the page
-   * inherited the root layout's, so a share of /projects carried the
+   * inherits the root layout's, so a share of /projects would carry the
    * site-wide title and description.
    *
    * `images` is spelled out because declaring this block stops the page
-   * inheriting the root's file-based twitter-image.tsx, and the build then
-   * emitted no twitter:image at all. The values come from that file so the
+   * inheriting the root's file-based twitter-image.tsx, and the build would
+   * emit no twitter:image at all. The values come from that file so the
    * alt text and dimensions cannot drift from the image it serves.
    */
   twitter: {
@@ -99,12 +97,11 @@ export const metadata: Metadata = {
  * only two strings per project (slug, category) are handed to the client
  * filter. ProjectCard therefore stays on the server, which is what keeps its
  * withheld slab honest: the confidential values are never authored into
- * data.ts, and now the surrounding project objects never reach the browser
+ * data.ts, and the surrounding project objects never reach the browser
  * either.
  *
  * Order comes from PROJECTS (see the note in constants/projects/data.ts):
- * paid client work first, personal builds after it. The demo sites that used
- * to lead the list live on /ornekler now.
+ * paid client work first, personal builds after it.
  */
 export default function ProjectsPage(): React.JSX.Element {
   const projects = getAllProjects();

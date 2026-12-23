@@ -82,11 +82,9 @@ export default function ContactForm(): React.JSX.Element {
    * lifetime of the page and the fetch path below owns the result.
    *
    * Without JS the browser POSTs the form natively to the action, and the
-   * response is this page re-rendered with the outcome in `actionState`. That
-   * replaces the old arrangement, where the native POST went to
-   * /api/contact and came back as a 303 to /contact?sent=1 for the page to
-   * read server-side. No redirect, no query parameter, so /contact no longer
-   * has a reason to render dynamically.
+   * response is this page re-rendered with the outcome in `actionState`. No
+   * redirect and no query parameter, so /contact has no reason to render
+   * dynamically.
    */
   const [actionState, formAction] = React.useActionState(
     contactFormAction,
@@ -224,23 +222,22 @@ export default function ContactForm(): React.JSX.Element {
       <Form {...form}>
         <form
           onSubmit={form.handleSubmit(onSubmit, onInvalid)}
-          /* No-JS / pre-hydration fallback, and a real one. A Server Action
-             rather than the old action="/api/contact": React posts the form
-             natively to it, the action returns state, and the response is this
-             page re-rendered with the result in place. POST either way, so the
-             visitor's message still stays out of the URL, browser history and
-             server logs, and a reload does not resubmit it.
+          /* No-JS / pre-hydration fallback, and a real one. A Server Action:
+             React posts the form natively to it, the action returns state, and
+             the response is this page re-rendered with the result in place.
+             POST, so the visitor's message stays out of the URL, browser
+             history and server logs.
 
              With JS, handleSubmit calls preventDefault, which makes React skip
-             the action entirely, so the fetch path below is unchanged. */
+             the action entirely and onSubmit's fetch runs instead. */
           action={formAction}
           className="flex flex-1 flex-col gap-5"
           noValidate
           aria-busy={isSubmitting}
           aria-describedby="contact-required-note"
         >
-          {/* 3.3.2 Labels or Instructions — every field in ContactSchema is
-              required, and nothing said so. */}
+          {/* WCAG 3.3.2 Labels or Instructions: every field in ContactSchema
+              is required, so the form says so. */}
           <p
             id="contact-required-note"
             className="text-[length:var(--text-body-sm)] text-[color:var(--text-muted)]"
@@ -403,9 +400,7 @@ export default function ContactForm(): React.JSX.Element {
           />
 
           {/* Status messages. Driven by the resolved pair above, so the same
-              slot serves the fetch result and the Server Action result: the
-              no-JS banner that used to sit above the form on /contact now
-              lands here, with its wording unchanged. */}
+              slot serves the fetch result and the Server Action result. */}
           {resolvedStatus === "success" && (
             <div
               role="status"

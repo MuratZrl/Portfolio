@@ -73,9 +73,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
      */
     alternates: { canonical: project.slug },
     /**
-     * Also for `url`: without a block here each of the eight detail pages
-     * inherited the root layout's openGraph and declared og:url "/", so every
-     * shared case study previewed as the home page.
+     * Also for `url`: without a block here every detail page inherits the
+     * root layout's openGraph and declares og:url "/", so a shared case study
+     * would preview as the home page.
      */
     openGraph: {
       type: "article",
@@ -125,8 +125,8 @@ export default async function ProjectDetailPage({ params }: Props) {
     <Page>
       <section>
         {/* .link-soft, the same inline-link recipe the home Projects heading
-            uses. The old version paired `interactive` (a surface recipe that
-            transitions box-shadow and transform) with a bare colour swap. */}
+            uses. Not `interactive`: that is a surface recipe, which
+            transitions box-shadow and transform. */}
         <Link
           href="/projects"
           draggable={false}
@@ -416,12 +416,9 @@ function Fact({ label, value }: { label: string; value: string }) {
  * A raised window sitting in a recessed well: .plate inside .recessed, both
  * straight out of the system.
  *
- * The backdrop used to be `bg-gradient-to-br from-primary/15 via-muted/50
- * to-primary/5`, an accent-tinted gradient with no token behind any of its
- * three stops, and the window carried Tailwind's shadow-xl rather than a
- * shadow token. FinalCTA already records the position this contradicts:
- * a gradient wash is a different aesthetic from the flat one everything
- * else is cut to.
+ * No gradient backdrop and no Tailwind shadow utility: every surface and
+ * shadow here comes from a token, and a gradient wash is a different
+ * aesthetic from the flat one everything else is cut to.
  *
  * `compact` narrows the well for frames that share a row; the hero keeps
  * the full padding.

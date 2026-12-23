@@ -8,9 +8,8 @@ export type ValueItem = {
   highlights?: readonly string[];
   tags?: readonly string[];
   /**
-   * An instruction the reader can act on to verify the claim themselves.
-   * Replaces the old `stat` slot, which carried self-reported numbers
-   * ("A11y score 90+/100", "Bug rate ↓") that nothing could substantiate.
+   * An instruction the reader can act on to verify the claim themselves,
+   * in place of a self-reported number that nothing could substantiate.
    */
   check: string;
   /**

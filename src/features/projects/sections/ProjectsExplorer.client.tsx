@@ -7,22 +7,21 @@ import { cn } from "@/lib/utils";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 /* Three full rows on the lg grid, and the count the pager compares against.
-   It stays dormant while the list fits on one page, as it has at six, at
-   eight and now at nine. It wakes up at ten. */
+   The pager stays dormant while the list fits on one page. It wakes up at
+   ten. */
 const PER_PAGE = 9;
 
 /**
  * One row of the list. `card` is a SERVER-rendered <ProjectCard>, handed down
  * as an opaque node.
  *
- * This shape is the whole point of the file. The previous version was a
- * client component that called getAllProjects() directly, which pulled
- * constants/projects/data.ts into the browser bundle: every summary, every
- * gallery entry, every technicalDecisions body, for every project, whether
- * or not the page ever rendered them. It also dragged ProjectCard
- * across the server boundary with it, which quietly broke the promise in
- * that component's own docstring - the withheld slab is only honest while
- * nothing serialises the project objects.
+ * This shape is the whole point of the file. A client component that called
+ * getAllProjects() directly would pull constants/projects/data.ts into the
+ * browser bundle: every summary, every gallery entry, every
+ * technicalDecisions body, for every project, whether or not the page ever
+ * rendered them. It would also drag ProjectCard across the server boundary,
+ * which breaks the promise in that component's own docstring: the withheld
+ * slab is only honest while nothing serialises the project objects.
  *
  * So the client half receives two strings per project and nothing else.
  * `slug` is a React key, `category` is the only field the filter reads.
@@ -38,8 +37,8 @@ export type ProjectListItem = {
 type ProjectsExplorerProps = {
   items: readonly ProjectListItem[];
   /**
-   * Pill order, decided on the server. Derived here once, alphabetically,
-   * which put the technical labels ahead of the small business entry point
+   * Pill order, decided on the server. Deriving it here alphabetically
+   * would put the technical labels ahead of the small business entry point
    * the page is ordered around. The canonical order lives beside the
    * category union in constants/projects/types.ts, and the server passes the
    * result down rather than this file importing it: the barrel it comes from
@@ -107,10 +106,10 @@ export default function ProjectsExplorer({
           className={pillClass(activeFilter === ALL)}
         >
           {ALL}
-          {/* Full opacity, deliberately. This count used to be opacity-60,
-              which on the filled primary dropped white from 6.70:1 to about
-              2.4:1 and failed AA outright. Size carries the demotion now,
-              since colour is already spoken for by the button state. */}
+          {/* Full opacity, deliberately. At opacity-60 on the filled primary,
+              white drops from 6.70:1 to about 2.4:1 and fails AA outright.
+              Size carries the demotion, since colour is already spoken for
+              by the button state. */}
           <span className="text-[length:var(--text-body-xs)] tabular-nums">
             {items.length}
           </span>

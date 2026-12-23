@@ -2,13 +2,11 @@
 import type { Project } from "./types";
 
 /**
- * Paid client work first (order 1-4), then personal builds (5-7). The two
- * demo sites that used to lead this array are gone from it: they are sample
- * sites rather than projects, and they now live on /ornekler, which is
- * written in Turkish for the shop owner they were built to convince.
- * /projects/salon-aura and /projects/cafe-kavella redirect there (see the
- * redirects block in next.config.ts), so the URLs they were indexed under
- * still land somewhere that shows the site.
+ * Paid client work first (order 1-4), then personal builds (5-7). The
+ * sample sites are not in this array: they live on /ornekler, which is
+ * written in Turkish for the shop owner they were built to convince and
+ * reads its own data. /projects/salon-aura and /projects/cafe-kavella
+ * redirect there (see the redirects block in next.config.ts).
  *
  * `featured: false` is the flag the home page strip reads via
  * getFeaturedProjects(). Nothing carries it today. The copy around that strip

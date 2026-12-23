@@ -6,12 +6,6 @@
 //   fetch (JS)          -> src/app/api/contact/route.ts, JSON in, JSON out.
 //   native form (no JS) -> src/features/contact/actions.ts, FormData in,
 //                          rendered state out.
-//
-// This was the body of the route handler, which made the route the only way
-// in. The no-JS path then had to be a form POST to that route plus a 303 back
-// to /contact?sent=1, and reading that query parameter is what forced the
-// whole page to render dynamically. None of the logic is transport-specific,
-// so it moved here and the no-JS path became a Server Action instead.
 
 import { Resend } from "resend";
 

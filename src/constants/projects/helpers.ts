@@ -33,10 +33,9 @@ export function getAllTags(): readonly string[] {
 
 /**
  * The counts the site's copy quotes, read off PROJECTS rather than typed into
- * a sentence. Several pages used to spell these out by hand ("Three built for
- * paying clients", "All eight projects", "Three of the eight projects have
- * public repos"), which meant every entry added here silently falsified copy
- * on three other pages until someone noticed.
+ * a sentence. A count spelled out by hand ("Three built for paying clients",
+ * "All eight projects") goes wrong on several pages at once, silently, every
+ * time an entry is added here.
  *
  * Provenance comes from `sector`, the field that already encodes paid against
  * unpaid, so a project cannot be counted as client work without also being
@@ -51,7 +50,7 @@ export type ProjectStats = {
   personal: number;
   /**
    * Unpaid, built to show a prospective client what they would get. Zero
-   * today: the sample sites moved to /ornekler, which reads its own data.
+   * today: the sample sites are on /ornekler, which reads its own data.
    * The field stays because the sector it counts still exists on the type.
    */
   demo: number;

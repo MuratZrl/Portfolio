@@ -21,18 +21,12 @@ export const metadata: Metadata = {
 };
 
 /**
- * Statically rendered, and the only reason it was not is gone.
+ * Statically rendered, which is why this takes no `searchParams`: reading
+ * them opts a route out of static rendering.
  *
- * The page used to take `searchParams` and await it, purely to turn the
- * ?sent=1 / ?error=<code> that /api/contact redirected the no-JS path to into
- * a banner above the form. Reading searchParams opts a route out of static
- * rendering, so the whole page was server-rendered on every request to carry
- * a result that only a visitor without JavaScript could ever arrive with.
- *
- * The no-JS submit is a Server Action now (src/features/contact/actions.ts).
- * Its result renders inside the form through useActionState, in the same slot
- * the JS path already used for its own status, so the banner and this
- * component's async-ness both went away together and the copy moved intact.
+ * The no-JS submit is a Server Action (src/features/contact/actions.ts). Its
+ * result renders inside the form through useActionState, in the same slot the
+ * JS path uses for its own status, so nothing has to travel in the URL.
  */
 export default function ContactPage(): React.JSX.Element {
   return (
